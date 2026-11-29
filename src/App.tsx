@@ -374,7 +374,7 @@ export default function App() {
             A minimalist utility to block addictive short-form video feeds and regain control over your digital habits.
           </p>
 
-          <div className="flex flex-col items-center gap-6 w-full px-4">
+          <div className="flex flex-col items-center gap-5 w-full px-4">
             {/* App Logo and Name */}
             <div className="flex items-center gap-3 sm:gap-4 px-4 py-2 sm:px-5 sm:py-3 rounded-[1.25rem] bg-white border border-light-2/60 shadow-sm">
               <div className="w-12 h-12 sm:w-14 sm:h-14 rounded-2xl overflow-hidden shadow-sm shadow-brand-blue/10 border border-light-2/20 bg-white p-[2px] shrink-0">
@@ -385,7 +385,7 @@ export default function App() {
               <span className="text-lg sm:text-xl md:text-2xl font-display font-extrabold text-brand-dark tracking-tight pr-2">Shorts Blocker</span>
             </div>
 
-            <div className="flex w-full sm:w-auto">
+            <div className="flex flex-col items-center gap-3.5 w-full sm:w-auto">
               {loading ? (
                 <div className="h-14 w-full sm:w-64 bg-light-2 animate-pulse rounded-full" />
               ) : latestApk ? (
@@ -401,6 +401,43 @@ export default function App() {
                   Releases temporarily unavailable
                 </div>
               )}
+
+              {/* Indus Appstore Coming Soon Line */}
+              <div className="inline-flex items-center justify-center gap-2 text-xs sm:text-sm font-semibold text-brand-dark/70 pt-1">
+                <svg
+                  width="20"
+                  height="20"
+                  viewBox="0 0 40 40"
+                  fill="none"
+                  xmlns="http://www.w3.org/2000/svg"
+                  aria-hidden="true"
+                  className="w-5 h-5 shrink-0 rounded-full shadow-xs"
+                >
+                  <circle cx="20" cy="20" r="20" fill="url(#indus-appstore-badge)" />
+                  <g transform="translate(10.412 6.356)">
+                    <path
+                      d="M18.9382 9.19313C18.9382 8.43511 18.3246 7.82061 17.5556 7.82061H14.9481L8.92157 0.852892C8.36655 0.210092 7.48256 -0.0486349 6.67122 0.193931L4.57628 0.822579C4.26345 0.923648 4.16254 1.32388 4.40473 1.5523L10.96 7.81859H0.94343C0.658857 7.81859 0.416667 8.047 0.416667 8.34819V9.47815C0.416667 10.2362 1.03021 10.8507 1.79917 10.8507H3.32497V16.1447C3.32497 20.1066 5.43404 22.4676 8.95387 22.4676C10.0215 22.4676 10.9479 22.3382 12.0034 21.9238V25.4572C12.0034 26.4153 12.7724 27.1875 13.7412 27.1875H15.267C15.6242 27.1875 15.9229 26.9005 15.9229 26.5285V10.8345H18.4316C18.7161 10.8345 18.9583 10.6061 18.9583 10.319V9.18909H18.9442L18.9382 9.19313ZM11.9994 18.637C11.3859 18.9079 10.4898 19.0656 9.8197 19.0656C8.02345 19.0656 7.22624 18.164 7.22624 16.1467V10.8527H11.9994V18.635V18.637Z"
+                      fill="white"
+                    />
+                  </g>
+                  <defs>
+                    <linearGradient
+                      id="indus-appstore-badge"
+                      x1="20"
+                      y1="0"
+                      x2="20"
+                      y2="40"
+                      gradientUnits="userSpaceOnUse"
+                    >
+                      <stop stopColor="#F26333" />
+                      <stop offset="0.877" stopColor="#D8400C" />
+                    </linearGradient>
+                  </defs>
+                </svg>
+                <span>
+                  Coming soon in <strong className="text-brand-dark font-bold">Indus App Store</strong>
+                </span>
+              </div>
             </div>
           </div>
         </motion.div>

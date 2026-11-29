@@ -1,6 +1,9 @@
-import { useEffect } from 'react';
+import { useEffect, useState } from 'react';
 import { ArrowLeft } from 'lucide-react';
+import ReactMarkdown from 'react-markdown';
+import rehypeRaw from 'rehype-raw';
 import { motion } from 'motion/react';
+import defaultPrivacyMarkdown from '../../public/privacy-policy.md?raw';
 
 interface PrivacyPolicyPageProps {
   showBackButton?: boolean;
@@ -11,8 +14,21 @@ export function PrivacyPolicyPage({
   showBackButton = false,
   onNavigateToHelp,
 }: PrivacyPolicyPageProps) {
+  const [markdown, setMarkdown] = useState<string>(defaultPrivacyMarkdown);
+
   useEffect(() => {
     window.scrollTo({ top: 0, behavior: 'smooth' });
+
+    fetch('./privacy-policy.md', { cache: 'no-cache' })
+      .then((res) => (res.ok ? res.text() : Promise.reject()))
+      .then((text) => {
+        if (text && text.trim().length > 0) {
+          setMarkdown(text);
+        }
+      })
+      .catch(() => {
+        // Fallback to bundled markdown if offline
+      });
   }, []);
 
   return (
@@ -48,106 +64,69 @@ export function PrivacyPolicyPage({
         </div>
       </header>
 
-      {/* Main Legal Document */}
+      {/* Main Legal Document Rendered from /public/privacy-policy.md */}
       <main className="flex-1 max-w-3xl w-full mx-auto px-4 sm:px-6 py-12 sm:py-16">
         <motion.article
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
           transition={{ duration: 0.35, ease: [0.16, 1, 0.3, 1] }}
-          className="bg-white rounded-2xl border border-light-2 p-6 sm:p-10 md:p-12"
+          className="bg-white rounded-2xl border border-light-2 p-6 sm:p-10 md:p-12 text-brand-dark/80 leading-relaxed"
         >
-          {/* Document Header */}
-          <div className="border-b border-light-2 pb-8 mb-8">
-            <p className="text-xs sm:text-sm font-medium text-brand-dark/55 mb-2">
-              Legal &amp; Privacy Disclosure &middot; Effective Date: November 2026
-            </p>
-            <h1 className="text-3xl sm:text-4xl font-display font-extrabold text-brand-dark tracking-tight mb-4">
-              Privacy Policy
-            </h1>
-            <p className="text-brand-dark/70 text-base leading-relaxed">
-              Shorts Blocker is developed by Hari Om Bhadana (Esech) as an open-source digital wellbeing utility for Android. We designed Shorts Blocker so that your personal data, screen activity, and browsing habits never leave your device.
-            </p>
-          </div>
-
-          {/* Policy Clauses */}
-          <div className="space-y-8 text-sm sm:text-base text-brand-dark/80 leading-relaxed">
-            <section className="space-y-2">
-              <h2 className="text-lg sm:text-xl font-display font-bold text-brand-dark">
-                1. Zero Personal Data Collection
-              </h2>
-              <p>
-                Shorts Blocker does <strong>not</strong> collect, store, transmit, rent, or sell any personally identifiable information (PII), watched video history, search queries, messages, contacts, or keystrokes. The Android application contains no third-party analytics SDKs, advertising networks, or remote telemetry trackers.
-              </p>
-            </section>
-
-            <section className="space-y-3 pt-4 border-t border-light-2/60">
-              <h2 className="text-lg sm:text-xl font-display font-bold text-brand-dark">
-                2. Android AccessibilityService API Disclosure
-              </h2>
-              <p>
-                Shorts Blocker requests permission to use the Android{' '}
-                <code className="bg-light-1 px-1.5 py-0.5 rounded font-mono text-xs border border-light-2">
-                  AccessibilityService
-                </code>{' '}
-                API exclusively to detect and intercept short-form video feeds at the user&apos;s request.
-              </p>
-              <ul className="list-disc pl-5 space-y-2">
-                <li>
-                  <strong>Scope of Inspection:</strong> The service checks active foreground package names and specific view resource identifiers corresponding to short-form video containers (YouTube Shorts, Instagram Reels, and Snapchat Spotlight).
-                </li>
-                <li>
-                  <strong>Action Taken:</strong> When a targeted short-form video feed is identified, Shorts Blocker displays a local password interception overlay or triggers a back-navigation action according to your configured preferences.
-                </li>
-                <li>
-                  <strong>Ephemeral In-Memory Processing:</strong> All UI inspection occurs in real time within volatile memory (RAM). No screen text, personal content, or view hierarchies are ever written to storage or transmitted over a network.
-                </li>
-              </ul>
-            </section>
-
-            <section className="space-y-2 pt-4 border-t border-light-2/60">
-              <h2 className="text-lg sm:text-xl font-display font-bold text-brand-dark">
-                3. Local Preferences &amp; Password Storage
-              </h2>
-              <p>
-                Your application preferences—including targeted apps, Strict Mode toggles, Stealth Mode visibility, and your custom interception password—are stored solely inside your device&apos;s private Android application sandbox (
-                <code className="bg-light-1 px-1.5 py-0.5 rounded font-mono text-xs border border-light-2">
-                  SharedPreferences
-                </code>
-                ). Clearing the app&apos;s storage or uninstalling Shorts Blocker permanently deletes all locally stored configuration data.
-              </p>
-            </section>
-
-            <section className="space-y-2 pt-4 border-t border-light-2/60">
-              <h2 className="text-lg sm:text-xl font-display font-bold text-brand-dark">
-                4. Website &amp; GitHub Release Downloads
-              </h2>
-              <p>
-                When you visit our web portal to download the APK, your browser requests release metadata directly from the public GitHub Releases API (
-                <code className="bg-light-1 px-1.5 py-0.5 rounded font-mono text-xs border border-light-2">
-                  api.github.com/repos/hariom2008h/Block-scroll/releases
-                </code>
-                ). Our web pages do not use tracking cookies, behavioral analytics, or advertising pixels.
-              </p>
-            </section>
-
-            <section className="space-y-2 pt-4 border-t border-light-2/60">
-              <h2 className="text-lg sm:text-xl font-display font-bold text-brand-dark">
-                5. Open-Source Verification &amp; Contact
-              </h2>
-              <p>
-                Shorts Blocker is open source, allowing anyone to inspect our implementation and verify our privacy commitments directly. If you have questions regarding this Privacy Policy or our use of Android permissions, please open an issue on our{' '}
-                <a
-                  href="https://github.com/hariom2008h/Block-scroll/issues"
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="text-brand-blue font-semibold hover:underline"
-                >
-                  GitHub Repository Issues
-                </a>{' '}
-                page.
-              </p>
-            </section>
-          </div>
+          <ReactMarkdown
+            rehypePlugins={[rehypeRaw]}
+            components={{
+              h1: ({ node, ...props }) => (
+                <h1
+                  className="text-3xl sm:text-4xl font-display font-extrabold text-brand-dark tracking-tight mb-4"
+                  {...props}
+                />
+              ),
+              h2: ({ node, ...props }) => (
+                <h2
+                  className="text-lg sm:text-xl font-display font-bold text-brand-dark mt-8 mb-3 first:mt-0"
+                  {...props}
+                />
+              ),
+              h3: ({ node, ...props }) => (
+                <h3
+                  className="text-base sm:text-lg font-display font-bold text-brand-dark mt-6 mb-2"
+                  {...props}
+                />
+              ),
+              p: ({ node, ...props }) => (
+                <p className="text-sm sm:text-base text-brand-dark/80 leading-relaxed mb-4 last:mb-0" {...props} />
+              ),
+              ul: ({ node, ...props }) => (
+                <ul className="list-disc pl-5 space-y-2 mb-4 text-sm sm:text-base text-brand-dark/80" {...props} />
+              ),
+              ol: ({ node, ...props }) => (
+                <ol className="list-decimal pl-5 space-y-2.5 mb-4 text-sm sm:text-base text-brand-dark/80" {...props} />
+              ),
+              li: ({ node, ...props }) => <li className="leading-relaxed" {...props} />,
+              hr: ({ node, ...props }) => <hr className="my-8 border-light-2/70" {...props} />,
+              strong: ({ node, ...props }) => <strong className="font-bold text-brand-dark" {...props} />,
+              code: ({ node, ...props }) => (
+                <code
+                  className="bg-light-1 px-1.5 py-0.5 rounded font-mono text-xs border border-light-2 text-brand-dark"
+                  {...props}
+                />
+              ),
+              a: ({ node, href, ...props }) => {
+                const isMailto = href?.startsWith('mailto:');
+                return (
+                  <a
+                    href={href}
+                    target={isMailto ? undefined : '_blank'}
+                    rel={isMailto ? undefined : 'noopener noreferrer'}
+                    className="text-brand-blue font-semibold hover:underline break-words"
+                    {...props}
+                  />
+                );
+              },
+            }}
+          >
+            {markdown}
+          </ReactMarkdown>
         </motion.article>
       </main>
 
